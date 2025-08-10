@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 App Studio Spagnolo - Sofia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: white;
+            color: #8b5cf6;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card.green { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); }
+        .stat-card.orange { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); }
+        .stat-card.purple { background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .progress-section {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #a5b4fc;
+            margin-bottom: 30px;
+        }
+
+        .progress-item {
+            margin-bottom: 15px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #c7d2fe;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+            transition: width 0.5s ease;
+        }
+
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card:hover {
+            transform: scale(1.05);
+            border-color: #a855f7;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .exam-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #34d399;
+        }
+
+        .btn {
+            background: #059669;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: #047857;
+        }
+
+        .nav-menu {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: medium;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .nav-btn:not(.active) {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .nav-btn:not(.active):hover {
+            background: #e5e7eb;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+        }
+
+        .study-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .topic-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .topic-content {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .exercises-section {
+            margin-top: 25px;
+        }
+
+        .exercise-card {
+            background: #faf5ff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9d5ff;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #374151;
+            font-size: 1.1rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            border: 2px solid #d1d5db;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            background: #faf5ff;
+            border-color: #a855f7;
+        }
+
+        .option-btn.correct {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        .option-btn.incorrect {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .feedback.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .feedback.error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .audio-btn {
+            background: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .exam-header {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .exam-stats {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .timer {
+            background: white;
+            color: #dc2626;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .exam-question {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .exam-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .exam-option {
+            width: 100%;
+            padding: 20px;
+            text-align: left;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .exam-option:hover {
+            background: #dbeafe;
+            border-color: #3b82f6;
+        }
+
+        .errors-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #dc2626 0%, #ec4899 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .no-errors {
+            background: #ecfdf5;
+            border: 1px solid #34d399;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .errors-list {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .error-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #f59e0b;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats {
+                gap: 15px;
+            }
+            
+            .stat-item {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('dashboard')">🏠 Dashboard</button>
+                <button class="nav-btn" onclick="showSection('errors')">⚠️ I Tuoi Errori <span id="error-count"></span></button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-section">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section">
+                <div class="header">
+                    <h1>🌟 ¡Hola Sofia! Tu Aventura en Español</h1>
+                    <p style="color: #fce7f3; margin-bottom: 20px;">Convierte el estudio en un juego divertido</p>
+                    <div class="stats">
+                        <div class="stat-item">Nivel <span id="level">1</span></div>
+                        <div class="stat-item"><span id="points">0</span> puntos</div>
+                        <div class="stat-item">Racha: <span id="streak">0</span> 🔥</div>
+                    </div>
+                </div>
+
+                <!-- Game Statistics -->
+                <div class="game-stats">
+                    <div class="stat-card">
+                        <div style="font-size: 2rem;">🏆</div>
+                        <div class="stat-value" id="display-level">1</div>
+                        <div>Nivel</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div style="font-size: 2rem;">🎯</div>
+                        <div class="stat-value" id="display-points">0</div>
+                        <div>Puntos</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div style="font-size: 2rem;">⭐</div>
+                        <div class="stat-value" id="max-streak">0</div>
+                        <div>Mejor Racha</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div style="font-size: 2rem;">🎖️</div>
+                        <div class="stat-value" id="accuracy">100%</div>
+                        <div>Precisión</div>
+                    </div>
+                </div>
+
+                <!-- Progress Control for Parents -->
+                <div class="progress-section">
+                    <h2 style="font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; color: #312e81;">
+                        📊 Controllo Avanzamento (per i Genitori)
+                    </h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                        <div>
+                            <h3 style="font-weight: bold; margin-bottom: 15px; color: #3730a3;">Progresso per Materia:</h3>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Literatura</span>
+                                    <span id="progress-letteratura">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="bar-letteratura" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Gramática</span>
+                                    <span id="progress-grammatica">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="bar-grammatica" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Léxico</span>
+                                    <span id="progress-lessico">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="bar-lessico" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Civilización</span>
+                                    <span id="progress-civilta">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="bar-civilta" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Conversación</span>
+                                    <span id="progress-conversacion">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="bar-conversacion" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 style="font-weight: bold; margin-bottom: 15px; color: #3730a3;">Statistiche Dettagliate:</h3>
+                            <div style="font-size: 0.9rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Esercizi completati:</span>
+                                    <span style="font-weight: bold;" id="exercises-done">0</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Risposte corrette:</span>
+                                    <span style="font-weight: bold; color: #059669;" id="correct-answers">0</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Errori commessi:</span>
+                                    <span style="font-weight: bold; color: #dc2626;" id="errors-made">0</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Tempo di studio oggi:</span>
+                                    <span style="font-weight: bold;" id="study-time">0 min</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Progresso medio:</span>
+                                    <span style="font-weight: bold;" id="average-progress">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Sections -->
+                <div class="sections-grid">
+                    <div class="section-card" onclick="showStudySection('letteratura')">
+                        <div class="section-header">
+                            <h3 style="font-weight: bold; font-size: 1.1rem; color: #374151;">Literatura - Programma Svolto</h3>
+                            <div class="section-icon">📚</div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 20px;">10 argomenti</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #a855f7; font-weight: medium; font-size: 0.9rem;">¡Juega ahora! →</span>
+                            <div style="font-size: 0.8rem; background: #f3e8ff; color: #7c3aed; padding: 4px 12px; border-radius: 20px;" id="badge-letteratura">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="section-card" onclick="showStudySection('grammatica')">
+                        <div class="section-header">
+                            <h3 style="font-weight: bold; font-size: 1.1rem; color: #374151;">Gramática - Contenidos del Curso</h3>
+                            <div class="section-icon">✏️</div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 20px;">9 argomenti</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #a855f7; font-weight: medium; font-size: 0.9rem;">¡Juega ahora! →</span>
+                            <div style="font-size: 0.8rem; background: #f3e8ff; color: #7c3aed; padding: 4px 12px; border-radius: 20px;" id="badge-grammatica">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="section-card" onclick="showStudySection('lessico')">
+                        <div class="section-header">
+                            <h3 style="font-weight: bold; font-size: 1.1rem; color: #374151;">Léxico y Vocabulario</h3>
+                            <div class="section-icon">📖</div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 20px;">6 argomenti</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #a855f7; font-weight: medium; font-size: 0.9rem;">¡Juega ahora! →</span>
+                            <div style="font-size: 0.8rem; background: #f3e8ff; color: #7c3aed; padding: 4px 12px; border-radius: 20px;" id="badge-lessico">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="section-card" onclick="showStudySection('civilta')">
+                        <div class="section-header">
+                            <h3 style="font-weight: bold; font-size: 1.1rem; color: #374151;">Civilización y Cultura Hispánica</h3>
+                            <div class="section-icon">🌍</div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 20px;">8 argomenti</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #a855f7; font-weight: medium; font-size: 0.9rem;">¡Juega ahora! →</span>
+                            <div style="font-size: 0.8rem; background: #f3e8ff; color: #7c3aed; padding: 4px 12px; border-radius: 20px;" id="badge-civilta">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="section-card" onclick="showStudySection('conversacion')">
+                        <div class="section-header">
+                            <h3 style="font-weight: bold; font-size: 1.1rem; color: #374151;">Conversación y Producción Oral</h3>
+                            <div class="section-icon">🗣️</div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 20px;">7 argomenti</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #a855f7; font-weight: medium; font-size: 0.9rem;">¡Juega ahora! →</span>
+                            <div style="font-size: 0.8rem; background: #f3e8ff; color: #7c3aed; padding: 4px 12px; border-radius: 20px;" id="badge-conversacion">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exam Simulator -->
+                <div class="exam-section">
+                    <h2 style="font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; color: #065f46;">
+                        🎯 Simulazione Esame Finale
+                    </h2>
+                    <p style="color: #6b7280; margin-bottom: 20px;">Metti alla prova tutto quello che hai imparato!</p>
+                    <button class="btn" onclick="startExam()">
+                        ▶️ Inizia il Tuo Esame!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Study Sections (will be populated by JavaScript) -->
+            <div id="study-section" class="section hidden"></div>
+
+            <!-- Errors Section -->
+            <div id="errors" class="section hidden">
+                <div class="errors-header">
+                    <div>
+                        <h1 style="font-size: 2rem; font-weight: bold; margin-bottom: 5px;">🚨 I Tuoi Errori da Rivedere</h1>
+                        <p style="color: #fecaca; font-size: 0.9rem;">Impara dai tuoi errori per migliorare!</p>
+                    </div>
+                    <button style="background: white; color: #dc2626; padding: 10px 20px; border-radius: 8px; border: none; font-weight: medium; cursor: pointer;" onclick="showSection('dashboard')">← Dashboard</button>
+                </div>
+
+                <div id="errors-content">
+                    <div class="no-errors">
+                        <h2 style="font-size: 1.5rem; font-weight: bold; color: #065f46; margin-bottom: 10px;">¡Fantástico Sofia! 🎉</h2>
+                        <p style="color: #047857;">Non hai ancora commesso errori. Continua così!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Section -->
+            <div id="exam" class="section hidden">
+                <div class="exam-header">
+                    <h1 style="font-size: 2rem; font-weight: bold; margin-bottom: 20px;">🕒 ESAME IN CORSO</h1>
+                    <div class="exam-stats">
+                        <div class="timer" id="exam-timer">45:00</div>
+                        <div style="color: #fecaca;">
+                            <span style="font-size: 1.1rem;">Domanda <span id="question-number">1</span>/10</span>
+                        </div>
+                        <div style="color: #fecaca;">
+                            <span style="font-size: 1.1rem;">Punteggio: <span id="exam-score">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-question">
+                    <h2 style="font-size: 1.8rem; font-weight: bold; margin-bottom: 30px; color: #374151;" id="current-question">
+                        Caricamento domanda...
+                    </h2>
+                    <div class="exam-options" id="exam-options">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 'dashboard';
+        let playerStats = {
+            totalPoints: 0,
+            level: 1,
+            streak: 0,
+            maxStreak: 0,
+            exercisesDone: 0,
+            correctAnswers: 0
+        };
+        let studyProgress = {
+            letteratura: 0,
+            grammatica: 0,
+            lessico: 0,
+            civilta: 0,
+            conversacion: 0
+        };
+        let userErrors = [];
+        let examMode = false;
+        let examTime = 2700; // 45 minutes
+        let currentExamQuestion = 0;
+        let examScore = 0;
+        let startTime = Date.now();
+
+        // Complete program content with ALL exercises
+        const programContent = {
+            letteratura: {
+                title: "Literatura - Programma Svolto",
+                topics: [
+                    {
+                        title: "Los Orígenes y la Edad Media (pp. 34-43)",
+                        content: "Marco histórico, social y artístico medieval. Las jarchas (primeros textos líricos mozárabes), cantigas gallegoportuguesas y villancicos castellanos. El Camino de Santiago como ruta cultural. La Alhambra de Granada.",
+                        exercises: [
+                            { question: "¿Cuáles son las primeras manifestaciones líricas en español?", answer: "Las jarchas", options: ["Las cantigas", "Las jarchas", "Los villancicos"] },
+                            { question: "¿En qué lengua están escritas las jarchas?", answer: "Mozárabe", options: ["Latín", "Mozárabe", "Árabe"] },
+                            { question: "¿Qué ruta de peregrinación fue importante en la Edad Media?", answer: "El Camino de Santiago", options: ["La Ruta de la Plata", "El Camino de Santiago", "La Vía Augusta"] },
+                            { question: "Las cantigas de amor pertenecen a la lírica:", answer: "Galaicoportuguesa", options: ["Catalana", "Galaicoportuguesa", "Castellana"] },
+                            { question: "¿Qué monumento simboliza la presencia árabe en España?", answer: "La Alhambra", options: ["El Alcázar", "La Alhambra", "La Giralda"] }
+                        ]
+                    },
+                    {
+                        title: "El Cantar de Mío Cid (pp. 52-54)",
+                        content: "Primer gran poema épico castellano (s. XII). Mester de juglaría: transmisión oral, métrica irregular, realismo. Rodrigo Díaz de Vivar como héroe épico. Estructura: Cantar del destierro, Cantar de las bodas, Cantar de la afrenta de Corpes.",
+                        exercises: [
+                            { question: "¿A qué mester pertenece el Cantar de Mío Cid?", answer: "Mester de juglaría", options: ["Mester de clerecía", "Mester de juglaría", "Mester cortesano"] },
+                            { question: "¿Cuál es el nombre real del Cid?", answer: "Rodrigo Díaz de Vivar", options: ["Rodrigo Díaz de Vivar", "Alfonso el Bravo", "Sancho García"] },
+                            { question: "¿Cuántos cantares tiene el Cantar de Mío Cid?", answer: "Tres", options: ["Dos", "Tres", "Cuatro"] },
+                            { question: "El Cid es desterrado por:", answer: "Alfonso VI", options: ["Sancho II", "Alfonso VI", "Fernando I"] },
+                            { question: "¿Cómo se llaman las hijas del Cid?", answer: "Doña Elvira y Doña Sol", options: ["Doña Urraca y Doña Teresa", "Doña Elvira y Doña Sol", "Doña Sancha y Doña Mayor"] },
+                            { question: "La métrica del mester de juglaría es:", answer: "Irregular", options: ["Regular", "Irregular", "Fija"] }
+                        ]
+                    },
+                    {
+                        title: "Mester de Clerecía - Gonzalo de Berceo",
+                        content: "Poesía culta medieval escrita por clérigos. Gonzalo de Berceo (s. XIII): primer poeta castellano de nombre conocido. Milagros de Nuestra Señora. Métrica: cuaderna vía (tetrástrofos monorrimos alejandrinos 14 sílabas).",
+                        exercises: [
+                            { question: "¿Qué métrica caracteriza al mester de clerecía?", answer: "Cuaderna vía", options: ["Romance", "Cuaderna vía", "Silva"] },
+                            { question: "¿Quién escribió los 'Milagros de Nuestra Señora'?", answer: "Gonzalo de Berceo", options: ["Juan Ruiz", "Gonzalo de Berceo", "Alfonso X"] },
+                            { question: "¿Cuántas sílabas tiene el verso alejandrino?", answer: "14", options: ["12", "14", "16"] },
+                            { question: "Gonzalo de Berceo es el primer poeta español:", answer: "De nombre conocido", options: ["Anónimo", "De nombre conocido", "Real"] },
+                            { question: "Los clérigos escribían principalmente sobre temas:", answer: "Religiosos", options: ["Épicos", "Religiosos", "Amorosos"] }
+                        ]
+                    },
+                    {
+                        title: "El Arcipreste de Hita - Libro de Buen Amor (pp. 69-70)",
+                        content: "Juan Ruiz, Arcipreste de Hita (s. XIV). Obra compleja: autobiografía ficticia, didáctica y entretenimiento. Mezcla amor sacro y profano. Influencia árabe: maqamat. Doña Endrina como ideal femenino.",
+                        exercises: [
+                            { question: "¿Quién es el autor del 'Libro de Buen Amor'?", answer: "Juan Ruiz, Arcipreste de Hita", options: ["Gonzalo de Berceo", "Juan Ruiz, Arcipreste de Hita", "Alfonso X"] },
+                            { question: "¿Cómo se llama la dama amada en el Libro de Buen Amor?", answer: "Doña Endrina", options: ["Doña Endrina", "Doña Garoça", "Doña Cruz"] },
+                            { question: "El Libro de Buen Amor mezcla amor:", answer: "Sacro y profano", options: ["Cortés y pasional", "Sacro y profano", "Real y ficticio"] },
+                            { question: "La influencia árabe se ve en el género:", answer: "Maqamat", options: ["Qasida", "Maqamat", "Zajal"] },
+                            { question: "El tono del Libro de Buen Amor es:", answer: "Ambiguo", options: ["Serio", "Ambiguo", "Cómico"] }
+                        ]
+                    },
+                    {
+                        title: "Jorge Manrique - Coplas por la muerte de su padre",
+                        content: "Poesía elegíaca del s. XV. Reflexión sobre la muerte, la fama y la vida eterna. Estructura ternaria: vida terrena (fugacidad), vida de la fama (memoria), vida eterna (salvación). Coplas III, V y IX estudiadas. Rodrigo Manrique como modelo de virtud.",
+                        exercises: [
+                            { question: "¿Cuántos tipos de vida distingue Jorge Manrique?", answer: "Tres", options: ["Dos", "Tres", "Cuatro"] },
+                            { question: "Las Coplas están dedicadas a:", answer: "Su padre, Rodrigo Manrique", options: ["Su esposa", "Su padre, Rodrigo Manrique", "El rey Enrique IV"] },
+                            { question: "¿Qué copla contiene el famoso 'Ubi sunt'?", answer: "Copla V", options: ["Copla III", "Copla V", "Copla IX"] },
+                            { question: "Rodrigo Manrique fue:", answer: "Maestre de Santiago", options: ["Rey de Castilla", "Maestre de Santiago", "Conde de Paredes"] },
+                            { question: "El tema central de las Coplas es:", answer: "La muerte", options: ["El amor", "La muerte", "La guerra"] },
+                            { question: "La vida terrena se caracteriza por su:", answer: "Fugacidad", options: ["Eternidad", "Fugacidad", "Perfección"] }
+                        ]
+                    },
+                    {
+                        title: "Alfonso X el Sabio - La Narrativa Medieval",
+                        content: "Alfonso X (s. XIII): impulsor de la Escuela de Traductores de Toledo. Cantigas de Santa María en gallego. Primera Crónica General. Las Siete Partidas. Traducción de textos árabes y orientales.",
+                        exercises: [
+                            { question: "¿Qué escuela impulsó Alfonso X?", answer: "Escuela de Traductores de Toledo", options: ["Escuela de Salamanca", "Escuela de Traductores de Toledo", "Escuela de Palencia"] },
+                            { question: "¿En qué lengua escribió Alfonso X las Cantigas?", answer: "Gallego", options: ["Castellano", "Gallego", "Latín"] },
+                            { question: "¿Cómo se llama su obra historiográfica principal?", answer: "Primera Crónica General", options: ["Crónica de España", "Primera Crónica General", "Historia de los reyes"] },
+                            { question: "Las Siete Partidas son un código:", answer: "Jurídico", options: ["Literario", "Jurídico", "Histórico"] },
+                            { question: "Alfonso X promovió la traducción de textos:", answer: "Árabes y orientales", options: ["Griegos y latinos", "Árabes y orientales", "Franceses e italianos"] }
+                        ]
+                    },
+                    {
+                        title: "Don Juan Manuel - El Conde Lucanor (pp. 79-80)",
+                        content: "Narrativa didáctica del s. XIV. Estructura de exemplum: marco narrativo + cuento + moraleja en verso. 51 ejemplos con enseñanzas morales. Influencia oriental. Prosa castellana refinada y elegante.",
+                        exercises: [
+                            { question: "¿Qué estructura caracteriza 'El Conde Lucanor'?", answer: "Cuento + moraleja", options: ["Solo narración", "Cuento + moraleja", "Diálogo + reflexión"] },
+                            { question: "¿Cuántos ejemplos contiene El Conde Lucanor?", answer: "51", options: ["50", "51", "52"] },
+                            { question: "El consejero del Conde Lucanor se llama:", answer: "Patronio", options: ["Patronio", "Petronio", "Patricio"] },
+                            { question: "Los cuentos de Don Juan Manuel tienen influencia:", answer: "Oriental", options: ["Francesa", "Oriental", "Italiana"] },
+                            { question: "El objetivo principal de los exemplos es:", answer: "Didáctico", options: ["Entretenimiento", "Didáctico", "Histórico"] }
+                        ]
+                    },
+                    {
+                        title: "Fernando de Rojas - La Celestina (pp. 84-87)",
+                        content: "Tragicomedia (1499-1502). Transición Edad Media-Renacimiento. Celestina: alcahueta con capacidad de persuasión extraordinaria. Conflicto entre amor cortés (Calisto-Melibea) y amor carnal. Final trágico de todos los personajes.",
+                        exercises: [
+                            { question: "¿Cuál es la habilidad principal de Celestina?", answer: "La persuasión", options: ["La magia", "La persuasión", "La adivinación"] },
+                            { question: "La Celestina representa la transición entre:", answer: "Edad Media y Renacimiento", options: ["Románico y Gótico", "Edad Media y Renacimiento", "Barroco y Neoclásico"] },
+                            { question: "¿Cómo acaba Celestina?", answer: "Asesinada", options: ["Exiliada", "Asesinada", "Arrepentida"] },
+                            { question: "El amor entre Calisto y Melibea es:", answer: "Pasional", options: ["Cortés", "Pasional", "Platónico"] },
+                            { question: "¿Quién mata a Celestina?", answer: "Sempronio y Pármeno", options: ["Calisto", "Sempronio y Pármeno", "Elicia"] },
+                            { question: "La obra se desarrolla en:", answer: "21 actos", options: ["16 actos", "21 actos", "24 actos"] }
+                        ]
+                    },
+                    {
+                        title: "El Siglo de Oro - Contexto Histórico y Carlos I",
+                        content: "Carlos I (1517-1556): primer rey del Siglo de Oro. Imperio español: América, Europa, Norte de África. Conflictos: comunidades de Castilla, protestantismo, Francia, turcos. Abdicación en favor de Felipe II.",
+                        exercises: [
+                            { question: "¿Quién fue el primer rey del Siglo de Oro español?", answer: "Carlos I", options: ["Felipe II", "Carlos I", "Fernando el Católico"] },
+                            { question: "Carlos I era también emperador del:", answer: "Sacro Imperio Romano Germánico", options: ["Imperio Otomano", "Sacro Imperio Romano Germánico", "Imperio Bizantino"] },
+                            { question: "¿En quién abdicó Carlos I?", answer: "Felipe II", options: ["Fernando VII", "Felipe II", "Carlos II"] },
+                            { question: "Las Comunidades de Castilla fueron:", answer: "Una revuelta contra Carlos I", options: ["Aliados de Carlos I", "Una revuelta contra Carlos I", "Territorios americanos"] },
+                            { question: "El reinado de Carlos I abarca:", answer: "1517-1556", options: ["1516-1555", "1517-1556", "1518-1558"] }
+                        ]
+                    },
+                    {
+                        title: "Marco Artístico: Plateresco, Escorial, El Greco",
+                        content: "Estilo plateresco: decoración rica como la de los plateros. Monasterio del Escorial: símbolo del poder de Felipe II. El Greco (1541-1614): pintor cretense afincado en Toledo. 'El entierro del Conde de Orgaz': obra maestra comentada en clase.",
+                        exercises: [
+                            { question: "¿Qué estilo se caracteriza por decoración como la de los plateros?", answer: "Plateresco", options: ["Mudéjar", "Plateresco", "Herreriano"] },
+                            { question: "¿Qué rey mandó construir El Escorial?", answer: "Felipe II", options: ["Carlos I", "Felipe II", "Felipe III"] },
+                            { question: "¿Qué obra de El Greco se comentó en clase?", answer: "El entierro del Conde de Orgaz", options: ["El caballero de la mano en el pecho", "El entierro del Conde de Orgaz", "Vista de Toledo"] },
+                            { question: "El Greco era originario de:", answer: "Creta", options: ["Italia", "Creta", "España"] },
+                            { question: "El Monasterio del Escorial está en:", answer: "Madrid", options: ["Toledo", "Madrid", "Segovia"] },
+                            { question: "El estilo de El Greco se caracteriza por:", answer: "Figuras alargadas", options: ["Realismo", "Figuras alargadas", "Perspectiva perfecta"] }
+                        ]
+                    }
+                ]
+            },
+            grammatica: {
+                title: "Gramática - Contenidos del Curso",
+                topics: [
+                    {
+                        title: "Los Pasados de Indicativo (repaso completo)",
+                        content: "PRETÉRITO PERFECTO: he cantado (relación con presente). INDEFINIDO: canté (acción terminada). IMPERFECTO: cantaba (descripción, habitualidad). PLUSCUAMPERFECTO: había cantado (anterioridad en pasado).",
+                        exercises: [
+                            { question: "'Ayer _____ (ir) al cine'", answer: "fui", options: ["he ido", "fui", "iba"] },
+                            { question: "'Cuando era pequeña _____ (jugar) mucho'", answer: "jugaba", options: ["jugué", "jugaba", "he jugado"] },
+                            { question: "'Hoy _____ (levantarse) muy temprano'", answer: "me he levantado", options: ["me levanté", "me he levantado", "me levantaba"] },
+                            { question: "'Cuando llegué, ya _____ (terminar) la película'", answer: "había terminado", options: ["terminó", "había terminado", "ha terminado"] },
+                            { question: "'De niña siempre _____ (comer) en casa de la abuela'", answer: "comía", options: ["comí", "comía", "he comido"] },
+                            { question: "'Esta semana _____ (estudiar) mucho'", answer: "he estudiado", options: ["estudié", "he estudiado", "estudiaba"] }
+                        ]
+                    },
+                    {
+                        title: "El Presente de Subjuntivo (morfología y usos)",
+                        content: "Formación: raíz 1ª persona presente + terminaciones opuestas (-e/-a). Regulares: hable, comas, viva. Irregulares principales: sea, vaya, dé, esté, haya, sepa, tenga, venga, pueda, quiera.",
+                        exercises: [
+                            { question: "Subjuntivo de 'tener' (yo):", answer: "tenga", options: ["tengo", "tenga", "tendré"] },
+                            { question: "Completa: 'Espero que (tener, tú) _____ suerte'", answer: "tengas", options: ["tienes", "tengas", "tuviste"] },
+                            { question: "'Es importante que (estudiar, ellos) _____'", answer: "estudien", options: ["estudian", "estudien", "estudiaran"] },
+                            { question: "Subjuntivo de 'ser' (nosotros):", answer: "seamos", options: ["somos", "seamos", "seremos"] },
+                            { question: "'Ojalá _____ (hacer) buen tiempo'", answer: "haga", options: ["hace", "haga", "hará"] },
+                            { question: "Subjuntivo de 'ir' (vosotros):", answer: "vayáis", options: ["vais", "vayáis", "iréis"] },
+                            { question: "'No creo que _____ (venir, él) hoy'", answer: "venga", options: ["viene", "venga", "vendrá"] }
+                        ]
+                    },
+                    {
+                        title: "Oraciones Sustantivas: ¿Indicativo o Subjuntivo?",
+                        content: "INDICATIVO: información objetiva (creo que, es cierto que, es evidente que, me parece que). SUBJUNTIVO: subjetividad, duda, negación (no creo que, es posible que, ojalá que, dudo que).",
+                        exercises: [
+                            { question: "'No creo que Juan _____ (venir) hoy'", answer: "venga", options: ["viene", "venga", "vendrá"] },
+                            { question: "'Es cierto que María _____ (ser) inteligente'", answer: "es", options: ["sea", "es", "fuera"] },
+                            { question: "'Dudo que _____ (llover) mañana'", answer: "llueva", options: ["llueve", "llueva", "llovió"] },
+                            { question: "'Me parece que _____ (tener, tú) razón'", answer: "tienes", options: ["tengas", "tienes", "tuvieras"] },
+                            { question: "'Es posible que _____ (salir, nosotros) esta noche'", answer: "salgamos", options: ["salimos", "salgamos", "saldremos"] },
+                            { question: "'Estoy segura de que _____ (aprobar, él) el examen'", answer: "aprobará", options: ["apruebe", "aprobará", "aprobaría"] }
+                        ]
+                    },
+                    {
+                        title: "El Imperativo Afirmativo y Negativo",
+                        content: "AFIRMATIVO (tú): habla, come, vive, ven, di, haz, sal, pon, ten. NEGATIVO (tú): no hables, no comas, no vivas. CORTESÍA: hable/no hable usted. Pronombres enclíticos en afirmativo.",
+                        exercises: [
+                            { question: "Imperativo afirmativo de 'venir' (tú):", answer: "ven", options: ["vienes", "ven", "vine"] },
+                            { question: "Imperativo negativo de 'venir' (tú):", answer: "no vengas", options: ["no vienes", "no vengas", "no ven"] },
+                            { question: "'_____ (decir) la verdad' (cortesía afirmativo)", answer: "diga", options: ["di", "diga", "dice"] },
+                            { question: "Imperativo + pronombre: '_____ (dar) + me + lo' (tú)", answer: "dámelo", options: ["dame lo", "dámelo", "da me lo"] },
+                            { question: "Imperativo negativo + pronombre: 'No _____ (decir) + me + lo'", answer: "me lo digas", options: ["dímelo", "me lo digas", "me dices"] },
+                            { question: "Imperativo de 'hacer' (tú, afirmativo):", answer: "haz", options: ["hace", "haz", "hacé"] },
+                            { question: "'_____ (salir) inmediatamente' (cortesía)", answer: "salga", options: ["sal", "salga", "sale"] }
+                        ]
+                    },
+                    {
+                        title: "El Condicional Simple y Compuesto",
+                        content: "SIMPLE: infinitivo + ía/ías/ía/íamos/íais/ían. COMPUESTO: habría + participio. Usos: cortesía, hipótesis, probabilidad en pasado, consejos. Irregulares: diría, haría, saldría, vendría, pondría, tendría, podría.",
+                        exercises: [
+                            { question: "Forma el condicional: 'Si tuviera dinero, (comprar) _____ una casa'", answer: "compraría", options: ["compré", "compraría", "compro"] },
+                            { question: "'¿Podrías ayudarme?' expresa:", answer: "Cortesía", options: ["Obligación", "Cortesía", "Certeza"] },
+                            { question: "Condicional de 'tener' (nosotros):", answer: "tendríamos", options: ["teníamos", "tendríamos", "tendremos"] },
+                            { question: "'Me _____ (gustar) ir al cine'", answer: "gustaría", options: ["gusta", "gustaría", "gustó"] },
+                            { question: "Condicional compuesto: 'Si hubiera estudiado, _____ (aprobar)'", answer: "habría aprobado", options: ["aprobaría", "habría aprobado", "aprobé"] },
+                            { question: "'¿ _____ (poder, tú) pasarme la sal?'", answer: "Podrías", options: ["Puedes", "Podrías", "Pudiste"] }
+                        ]
+                    },
+                    {
+                        title: "El Futuro Simple y Compuesto",
+                        content: "Formación: infinitivo + é/ás/á/emos/éis/án. COMPUESTO: habré + participio. Irregulares: diré, haré, saldré, vendré, tendré, podré, sabré, cabré, valdré, pondré, querré. Usos: futuro, probabilidad presente, mandatos.",
+                        exercises: [
+                            { question: "'¿Dónde estará Pedro?' expresa:", answer: "Probabilidad en presente", options: ["Futuro", "Probabilidad en presente", "Pasado"] },
+                            { question: "Futuro de 'hacer' (tú):", answer: "harás", options: ["haces", "harás", "hacías"] },
+                            { question: "'Mañana lo _____ (terminar) todo'", answer: "terminaré", options: ["termino", "terminaré", "terminaba"] },
+                            { question: "'¿Qué hora _____ (ser)?'", answer: "será", options: ["es", "será", "era"] },
+                            { question: "Futuro compuesto: 'Para las 8 ya _____ (llegar)'", answer: "habré llegado", options: ["llegaré", "habré llegado", "llegué"] },
+                            { question: "'_____ (venir, vosotros) mañana'", answer: "vendréis", options: ["venís", "vendréis", "veníais"] }
+                        ]
+                    },
+                    {
+                        title: "Oraciones Temporales con CUANDO",
+                        content: "CUANDO + indicativo: hechos habituales o pasados ('Cuando llego a casa, como'). CUANDO + subjuntivo: acciones futuras ('Cuando llegue a casa, comeré'). Mismo patrón: mientras, en cuanto, tan pronto como.",
+                        exercises: [
+                            { question: "'Cuando _____ (llegar) a casa, cenamos' (habitualmente)", answer: "llego", options: ["llego", "llegue", "llegué"] },
+                            { question: "'Te llamaré cuando _____ (terminar) el trabajo' (futuro)", answer: "termine", options: ["termino", "termine", "terminé"] },
+                            { question: "'Mientras _____ (estudiar), no hagas ruido' (presente)", answer: "estudio", options: ["estudio", "estudie", "estudié"] },
+                            { question: "'En cuanto _____ (tener) noticias, te aviso' (futuro)", answer: "tenga", options: ["tengo", "tenga", "tuve"] },
+                            { question: "'Cuando _____ (ser) pequeña, jugaba mucho' (pasado)", answer: "era", options: ["era", "sea", "fue"] },
+                            { question: "'Tan pronto como _____ (acabar), saldremos' (futuro)", answer: "acabemos", options: ["acabamos", "acabemos", "acabé"] }
+                        ]
+                    },
+                    {
+                        title: "Oraciones Condicionales (tipos I, II, III)",
+                        content: "TIPO I (reales): Si llueve, me quedo. TIPO II (poco probables): Si lloviera, me quedaría. TIPO III (irreales pasado): Si hubiera llovido, me habría quedado.",
+                        exercises: [
+                            { question: "'Si _____ (tener) dinero, viajaría' (Tipo II)", answer: "tuviera", options: ["tengo", "tuviera", "tendré"] },
+                            { question: "'Si mañana _____ (hacer) sol, iremos a la playa' (Tipo I)", answer: "hace", options: ["hace", "haga", "hiciera"] },
+                            { question: "'Si _____ (estudiar) más, aprobarías' (Tipo II)", answer: "estudiaras", options: ["estudias", "estudiaras", "estudiarás"] },
+                            { question: "'Si _____ (venir) antes, habríamos salido juntos' (Tipo III)", answer: "hubieras venido", options: ["vienes", "hubieras venido", "vinieras"] },
+                            { question: "'Si no _____ (llover), saldremos' (Tipo I)", answer: "llueve", options: ["llueve", "llueva", "lloviera"] }
+                        ]
+                    },
+                    {
+                        title: "Los Relativos y Marcadores del Discurso",
+                        content: "QUE: invariable, más frecuente. QUIEN/QUIENES: solo personas. EL/LA CUAL: más formal. CUYO/CUYA: posesión. LO QUE: neutro. DONDE: lugar. CONECTORES: además, sin embargo, por tanto, porque, para que.",
+                        exercises: [
+                            { question: "'El libro _____ compré es interesante'", answer: "que", options: ["que", "quien", "cual"] },
+                            { question: "'La chica con _____ hablo es mi hermana'", answer: "quien", options: ["que", "quien", "cual"] },
+                            { question: "'El señor _____ casa compramos'", answer: "cuya", options: ["que", "cuya", "quien"] },
+                            { question: "'_____ me gusta es la música'", answer: "Lo que", options: ["Que", "Lo que", "El que"] },
+                            { question: "'La ciudad _____ vivo es pequeña'", answer: "donde", options: ["que", "donde", "cuando"] },
+                            { question: "¿Qué conector indica contraste?", answer: "Sin embargo", options: ["Además", "Sin embargo", "Por tanto"] },
+                            { question: "'Estudié mucho, _____ aprobé'", answer: "por eso", options: ["aunque", "por eso", "sin embargo"] },
+                            { question: "'_____ era tarde, siguió estudiando'", answer: "Aunque", options: ["Porque", "Aunque", "Para que"] },
+                            { question: "'Le expliqué todo _____ lo entendiera'", answer: "para que", options: ["porque", "para que", "ya que"] }
+                        ]
+                    }
+                ]
+            },
+            lessico: {
+                title: "Léxico y Vocabulario",
+                topics: [
+                    {
+                        title: "En la Cocina - Alimentos y Recetas",
+                        content: "Pirámide alimentaria: cereales, frutas, verduras, lácteos, carnes, grasas. Utensilios: sartén, olla, cuchillo, tabla. Verbos: hervir, freír, asar, hornear, mezclar, cortar, pelar, sazonar.",
+                        exercises: [
+                            { question: "Para hacer una tortilla necesitas principalmente:", answer: "huevos", options: ["leche", "huevos", "harina"] },
+                            { question: "'Corta la cebolla en trozos pequeños' - el verbo está en:", answer: "Imperativo", options: ["Subjuntivo", "Imperativo", "Indicativo"] },
+                            { question: "¿Con qué utensilio cortas las verduras?", answer: "cuchillo", options: ["tenedor", "cuchillo", "cuchara"] },
+                            { question: "'Hierve' significa cocinar:", answer: "En agua", options: ["En aceite", "En agua", "Al horno"] },
+                            { question: "¿Qué alimento está en la base de la pirámide?", answer: "Cereales", options: ["Carnes", "Cereales", "Grasas"] },
+                            { question: "'Sazonar' significa:", answer: "Añadir sal y especias", options: ["Cortar", "Añadir sal y especias", "Calentar"] },
+                            { question: "¿Dónde se asan normalmente las carnes?", answer: "En el horno", options: ["En la sartén", "En el horno", "En la olla"] }
+                        ]
+                    },
+                    {
+                        title: "Describir Obras de Arte - Léxico Pictórico",
+                        content: "Técnicas: óleo, acuarela, fresco, tempera. Géneros: retrato, paisaje, bodegón, histórico. Colores: tonos cálidos/fríos, matices, claroscuro. Composición: primer plano, fondo, perspectiva, simetría.",
+                        exercises: [
+                            { question: "¿Qué técnica usaba principalmente El Greco?", answer: "Óleo sobre lienzo", options: ["Fresco", "Óleo sobre lienzo", "Acuarela"] },
+                            { question: "'En primer plano se observa...' se refiere a:", answer: "La parte delantera del cuadro", options: ["El fondo", "La parte delantera del cuadro", "Los colores"] },
+                            { question: "Un 'bodegón' representa:", answer: "Objetos inanimados", options: ["Paisajes", "Objetos inanimados", "Personas"] },
+                            { question: "El 'claroscuro' es:", answer: "Contraste entre luz y sombra", options: ["Mezcla de colores", "Contraste entre luz y sombra", "Técnica de pincel"] },
+                            { question: "Los tonos 'cálidos' incluyen:", answer: "Rojos y amarillos", options: ["Azules y verdes", "Rojos y amarillos", "Blancos y negros"] },
+                            { question: "'La perspectiva' sirve para:", answer: "Crear profundidad", options: ["Añadir color", "Crear profundidad", "Hacer retratos"] }
+                        ]
+                    },
+                    {
+                        title: "Medios de Comunicación y Tecnología",
+                        content: "La prensa: periódico, revista, artículo, titular, noticia, reportaje. Internet: web, blog, redes sociales, email, chat. Televisión: programa, canal, emisión, audiencia. Radio: emisora, locutor.",
+                        exercises: [
+                            { question: "¿Cómo se dice 'rete sociale' en español?", answer: "red social", options: ["medio social", "red social", "web social"] },
+                            { question: "El 'titular' de un periódico es:", answer: "El título principal", options: ["El autor", "El título principal", "La fecha"] },
+                            { question: "¿Qué es un 'blog'?", answer: "Diario personal en internet", options: ["Programa de TV", "Diario personal en internet", "Revista digital"] },
+                            { question: "La 'audiencia' se refiere a:", answer: "Los espectadores", options: ["Los actores", "Los espectadores", "Los directores"] },
+                            { question: "'Navegar por internet' significa:", answer: "Buscar información online", options: ["Enviar emails", "Buscar información online", "Ver televisión"] },
+                            { question: "Un 'reportaje' es:", answer: "Investigación periodística", options: ["Noticia breve", "Investigación periodística", "Programa musical"] }
+                        ]
+                    },
+                    {
+                        title: "Hotel y Turismo - Expresar Quejas",
+                        content: "Hotel: recepción, habitación, servicio, reserva, equipaje. Quejas: 'Me quejo de que...', 'No estoy satisfecho con...', 'El servicio deja mucho que desear', 'Quisiera presentar una reclamación'.",
+                        exercises: [
+                            { question: "Para protestar en un hotel dirías:", answer: "Me quejo de que el servicio sea malo", options: ["El servicio es malo", "Me quejo de que el servicio sea malo", "El servicio será malo"] },
+                            { question: "'No estoy satisfecho _____ el servicio'", answer: "con", options: ["de", "con", "por"] },
+                            { question: "¿Dónde haces el 'check-in'?", answer: "En recepción", options: ["En el bar", "En recepción", "En la habitación"] },
+                            { question: "'Quisiera presentar una _____'", answer: "reclamación", options: ["información", "reclamación", "facturación"] },
+                            { question: "¿Cómo expresas una queja con subjuntivo?", answer: "Me molesta que + subjuntivo", options: ["Me molesta que + indicativo", "Me molesta que + subjuntivo", "Me molesta de + infinitivo"] }
+                        ]
+                    },
+                    {
+                        title: "Sentimientos y Emociones",
+                        content: "Emociones positivas: alegría, felicidad, entusiasmo, satisfacción, tranquilidad. Negativas: tristeza, enfado, frustración, preocupación, nerviosismo. Expresiones: 'Me siento...', 'Estoy...', 'Me da...'",
+                        exercises: [
+                            { question: "'Me sentiría feliz si...' expresa:", answer: "Hipótesis sobre sentimientos", options: ["Certeza", "Hipótesis sobre sentimientos", "Pasado"] },
+                            { question: "'Estoy _____ de aprobar'", answer: "segura", options: ["segura", "seguro", "seguros"] },
+                            { question: "'Me da _____ hablar en público'", answer: "vergüenza", options: ["gusto", "vergüenza", "alegría"] },
+                            { question: "¿Cómo expresas enfado?", answer: "Estoy enfadada", options: ["Soy enfadada", "Estoy enfadada", "Tengo enfadada"] },
+                            { question: "'Me _____ mucho que hayas aprobado'", answer: "alegra", options: ["alegra", "alegro", "alegre"] }
+                        ]
+                    },
+                    {
+                        title: "Medio Ambiente y Sostenibilidad",
+                        content: "Problemas: contaminación, cambio climático, deforestación, extinción. Soluciones: reciclar, energías renovables, transporte público, consumo responsable. Vocabulario: ecológico, sostenible, biodegradable.",
+                        exercises: [
+                            { question: "¿Qué significa 'sostenible'?", answer: "Que puede mantenerse en el tiempo", options: ["Que es caro", "Que puede mantenerse en el tiempo", "Que es moderno"] },
+                            { question: "'Reciclar' significa:", answer: "Reutilizar materiales", options: ["Tirar basura", "Reutilizar materiales", "Comprar nuevo"] },
+                            { question: "¿Cuál es una energía renovable?", answer: "Solar", options: ["Carbón", "Solar", "Petróleo"] },
+                            { question: "'Biodegradable' se refiere a:", answer: "Que se descompone naturalmente", options: ["Que contamina", "Que se descompone naturalmente", "Que es artificial"] },
+                            { question: "El 'cambio climático' es causado por:", answer: "Gases de efecto invernadero", options: ["La luna", "Gases de efecto invernadero", "Las mareas"] }
+                        ]
+                    }
+                ]
+            },
+            civilta: {
+                title: "Civilización y Cultura Hispánica",
+                topics: [
+                    {
+                        title: "Las 17 Comunidades Autónomas de España",
+                        content: "España: 17 CCAA + 2 ciudades autónomas (Ceuta y Melilla). Principales: Andalucía (Sevilla), Cataluña (Barcelona), Madrid, Valencia, País Vasco (Vitoria), Galicia (Santiago), Castilla y León (Valladolid), Canarias (Las Palmas/Sta. Cruz).",
+                        exercises: [
+                            { question: "¿Cuántas Comunidades Autónomas tiene España?", answer: "17", options: ["15", "17", "19"] },
+                            { question: "Las ciudades autónomas son:", answer: "Ceuta y Melilla", options: ["Gibraltar y Andorra", "Ceuta y Melilla", "Canarias y Baleares"] },
+                            { question: "¿Cuál es la capital de Andalucía?", answer: "Sevilla", options: ["Granada", "Sevilla", "Córdoba"] },
+                            { question: "¿Qué comunidad tiene capital en Santiago?", answer: "Galicia", options: ["Asturias", "Galicia", "Cantabria"] },
+                            { question: "¿Cuál es la comunidad más extensa?", answer: "Castilla y León", options: ["Andalucía", "Castilla y León", "Aragón"] },
+                            { question: "¿Qué archipiélago pertenece a España?", answer: "Canarias y Baleares", options: ["Solo Canarias", "Canarias y Baleares", "Solo Baleares"] },
+                            { question: "La capital del País Vasco es:", answer: "Vitoria", options: ["Bilbao", "Vitoria", "San Sebastián"] }
+                        ]
+                    },
+                    {
+                        title: "Madrid - Capital y sus Monumentos",
+                        content: "Madrid: capital desde Felipe II (1561). Monumentos: Palacio Real, Puerta del Sol, Plaza Mayor, Retiro. Museos: Prado, Reina Sofía, Thyssen. Barrios: Malasaña, Chueca, La Latina. Gastronomía: cocido madrileño, churros.",
+                        exercises: [
+                            { question: "¿Cuál es el museo más famoso de Madrid?", answer: "El Prado", options: ["El Guggenheim", "El Prado", "El Dalí"] },
+                            { question: "Madrid es capital desde el reinado de:", answer: "Felipe II", options: ["Carlos I", "Felipe II", "Felipe III"] },
+                            { question: "¿En qué plaza está el kilómetro cero?", answer: "Puerta del Sol", options: ["Plaza Mayor", "Puerta del Sol", "Plaza de España"] },
+                            { question: "El parque más importante de Madrid es:", answer: "El Retiro", options: ["El Retiro", "Casa de Campo", "Juan Carlos I"] },
+                            { question: "¿Qué plato es típico de Madrid?", answer: "Cocido madrileño", options: ["Paella", "Cocido madrileño", "Gazpacho"] },
+                            { question: "¿Dónde está el 'Guernica' de Picasso?", answer: "Museo Reina Sofía", options: ["Museo del Prado", "Museo Reina Sofía", "Museo Thyssen"] }
+                        ]
+                    },
+                    {
+                        title: "Países de Hispanoamérica",
+                        content: "21 países hispanohablantes. Principales: México, Argentina, Colombia, Perú, Venezuela, Chile, Ecuador, Guatemala, Cuba, Bolivia, República Dominicana, Honduras, Paraguay, El Salvador, Nicaragua, Costa Rica, Panamá, Uruguay, Guinea Ecuatorial.",
+                        exercises: [
+                            { question: "¿Cuántos países hablan español como lengua oficial?", answer: "21", options: ["19", "21", "23"] },
+                            { question: "Machu Picchu está en:", answer: "Perú", options: ["Bolivia", "Perú", "Ecuador"] },
+                            { question: "¿Cuál es el país hispanohablante más grande?", answer: "Argentina", options: ["México", "Argentina", "Colombia"] },
+                            { question: "La capital de México es:", answer: "Ciudad de México", options: ["Guadalajara", "Ciudad de México", "Monterrey"] },
+                            { question: "¿Qué país tiene forma muy alargada?", answer: "Chile", options: ["Argentina", "Chile", "Perú"] },
+                            { question: "¿Cuál es el único país hispanohablante de África?", answer: "Guinea Ecuatorial", options: ["Marruecos", "Guinea Ecuatorial", "Nigeria"] },
+                            { question: "El tango es típico de:", answer: "Argentina", options: ["Argentina", "Uruguay", "Chile"] }
+                        ]
+                    },
+                    {
+                        title: "Premios Goya y Festival de San Sebastián",
+                        content: "Premios Goya: 'Oscar español' del cine. Academia de las Artes y las Ciencias Cinematográficas. Festival de San Sebastián: prestigioso festival internacional. Concha de Oro: premio principal.",
+                        exercises: [
+                            { question: "¿Qué premian los Goya?", answer: "El cine español", options: ["La literatura", "El cine español", "La música"] },
+                            { question: "Los Goya son organizados por:", answer: "La Academia de Cine", options: ["El Ministerio", "La Academia de Cine", "RTVE"] },
+                            { question: "El Festival de San Sebastián es de:", answer: "Cine", options: ["Música", "Cine", "Teatro"] },
+                            { question: "¿Cómo se llama el premio principal de San Sebastián?", answer: "Concha de Oro", options: ["Concha de Oro", "Concha de Plata", "Concha Dorada"] },
+                            { question: "¿En qué ciudad se celebra el festival internacional de cine?", answer: "San Sebastián", options: ["Barcelona", "San Sebastián", "Valencia"] }
+                        ]
+                    },
+                    {
+                        title: "Premio Princesa de Asturias",
+                        content: "Premios internacionales que reconocen la labor científica, técnica, cultural, social y humanística. Categorías: Artes, Letras, Ciencias Sociales, Comunicación y Humanidades, Investigación Científica y Técnica, Cooperación Internacional, Deportes, Concordia.",
+                        exercises: [
+                            { question: "¿Dónde se entregan los Premios Princesa de Asturias?", answer: "Oviedo", options: ["Madrid", "Oviedo", "Barcelona"] },
+                            { question: "¿Cuántas categorías tienen estos premios?", answer: "8", options: ["6", "8", "10"] },
+                            { question: "¿Quién es la actual Princesa de Asturias?", answer: "Leonor", options: ["Sofía", "Leonor", "Elena"] },
+                            { question: "Los premios reconocen labor:", answer: "Internacional", options: ["Solo española", "Internacional", "Solo europea"] }
+                        ]
+                    },
+                    {
+                        title: "Patrimonio Mundial: Camino de Santiago y Alhambra",
+                        content: "Camino de Santiago: ruta de peregrinación a Santiago de Compostela. Patrimonio UNESCO. Vías: francés, del norte, primitivo, portugués. La Alhambra: palacio nazarí en Granada (s. XIII-XIV). Ejemplo del arte hispanomusulmán.",
+                        exercises: [
+                            { question: "El Camino de Santiago termina en:", answer: "Santiago de Compostela", options: ["Madrid", "Santiago de Compostela", "Barcelona"] },
+                            { question: "La Alhambra está en:", answer: "Granada", options: ["Sevilla", "Granada", "Córdoba"] },
+                            { question: "¿Qué apóstol está enterrado en Santiago?", answer: "Santiago", options: ["Pedro", "Santiago", "Pablo"] },
+                            { question: "La Alhambra fue construida por:", answer: "Los nazaríes", options: ["Los cristianos", "Los nazaríes", "Los almorávides"] },
+                            { question: "¿Cuál es la vía más popular del Camino?", answer: "Camino Francés", options: ["Camino del Norte", "Camino Francés", "Camino Primitivo"] },
+                            { question: "Ambos son Patrimonio de la:", answer: "Humanidad (UNESCO)", options: ["España", "Humanidad (UNESCO)", "Europa"] }
+                        ]
+                    },
+                    {
+                        title: "Mujeres Destacadas: Frida Kahlo",
+                        content: "Frida Kahlo (1907-1954): pintora mexicana. Surrealismo. Autorretrato con elementos simbólicos. Relación con Diego Rivera. Accidente que marcó su vida y arte. Símbolo del feminismo y la identidad mexicana.",
+                        exercises: [
+                            { question: "Frida Kahlo era:", answer: "Pintora mexicana", options: ["Escritora española", "Pintora mexicana", "Política argentina"] },
+                            { question: "¿Qué movimiento artístico representa?", answer: "Surrealismo", options: ["Impresionismo", "Surrealismo", "Cubismo"] },
+                            { question: "¿Con qué pintor famoso estuvo casada?", answer: "Diego Rivera", options: ["Pablo Picasso", "Diego Rivera", "Salvador Dalí"] },
+                            { question: "¿Qué tipo de pintura caracteriza su obra?", answer: "Autorretratos", options: ["Paisajes", "Autorretratos", "Bodegones"] },
+                            { question: "Frida Kahlo nació en:", answer: "1907", options: ["1905", "1907", "1910"] },
+                            { question: "Es considerada símbolo del:", answer: "Feminismo", options: ["Machismo", "Feminismo", "Conservadurismo"] }
+                        ]
+                    },
+                    {
+                        title: "Desigualdad de Género en el Mundo Hispano",
+                        content: "Problemática global: brecha salarial, violencia de género, falta de representación política. España: Ley de Igualdad (2007), Ministerio de Igualdad. Hispanoamérica: progreso desigual, movimientos feministas activos.",
+                        exercises: [
+                            { question: "¿Qué es la 'brecha salarial'?", answer: "Diferencia de sueldos entre hombres y mujeres", options: ["Falta de trabajo", "Diferencia de sueldos entre hombres y mujeres", "Horarios diferentes"] },
+                            { question: "¿Cuándo se aprobó la Ley de Igualdad en España?", answer: "2007", options: ["2005", "2007", "2010"] },
+                            { question: "¿Qué ministerio se ocupa de la igualdad en España?", answer: "Ministerio de Igualdad", options: ["Ministerio de Interior", "Ministerio de Igualdad", "Ministerio de Justicia"] },
+                            { question: "El 8 de marzo se celebra:", answer: "Día de la Mujer", options: ["Día de la Paz", "Día de la Mujer", "Día de los Derechos Humanos"] }
+                        ]
+                    }
+                ]
+            },
+            conversacion: {
+                title: "Conversación y Producción Oral",
+                topics: [
+                    {
+                        title: "Hablar de Biografías (Frida Kahlo y otros)",
+                        content: "Narrar vida de personajes históricos usando tiempos pasados. Estructura: nacimiento, juventud, vida adulta, obra/logros, muerte/legado. Conectores temporales: primero, luego, después, finalmente. Valorar la importancia histórica.",
+                        exercises: [
+                            { question: "Para hablar de biografías usamos principalmente:", answer: "Pasados de indicativo", options: ["Presente", "Pasados de indicativo", "Futuro"] },
+                            { question: "'Cuando tenía 20 años...' introduce:", answer: "Circunstancia temporal", options: ["Consecuencia", "Circunstancia temporal", "Finalidad"] },
+                            { question: "¿Qué tiempo usas para describir hábitos del pasado?", answer: "Pretérito imperfecto", options: ["Pretérito perfecto", "Pretérito imperfecto", "Pretérito indefinido"] },
+                            { question: "'Nació en 1907 y murió en 1954' usa:", answer: "Pretérito indefinido", options: ["Pretérito perfecto", "Pretérito indefinido", "Pretérito imperfecto"] },
+                            { question: "Para valorar la obra de alguien dices:", answer: "Su trabajo ha sido fundamental", options: ["Su trabajo fue aburrido", "Su trabajo ha sido fundamental", "Su trabajo será importante"] },
+                            { question: "'Desde pequeña siempre...' continúa con:", answer: "Pretérito imperfecto", options: ["Presente", "Pretérito imperfecto", "Futuro"] }
+                        ]
+                    },
+                    {
+                        title: "Describir Cuadros y Obras de Arte",
+                        content: "Metodología: primera impresión, descripción física (tamaño, colores, técnica), análisis composición (primer plano, fondo), interpretación, valoración personal. Vocabulario específico del arte pictórico.",
+                        exercises: [
+                            { question: "Para describir un cuadro empezamos por:", answer: "La composición general", options: ["Los detalles", "La composición general", "El precio"] },
+                            { question: "'En primer plano se ve...' sirve para:", answer: "Organizar la descripción", options: ["Dar una opinión", "Organizar la descripción", "Criticar"] },
+                            { question: "¿Qué expresión usas para dar tu opinión sobre un cuadro?", answer: "Me parece que...", options: ["Es cierto que...", "Me parece que...", "Estoy segura de que..."] },
+                            { question: "Para describir los colores usas:", answer: "Adjetivos cromáticos", options: ["Verbos", "Adjetivos cromáticos", "Sustantivos"] },
+                            { question: "'El fondo representa...' se refiere a:", answer: "La parte trasera del cuadro", options: ["La parte delantera", "La parte trasera del cuadro", "El marco"] },
+                            { question: "¿Cómo valoras técnicamente una obra?", answer: "Analizo la técnica usada", options: ["Digo si me gusta", "Analizo la técnica usada", "Hablo del precio"] }
+                        ]
+                    },
+                    {
+                        title: "Dar Consejos sobre Países Hispanoamericanos",
+                        content: "Usar subjuntivo para aconsejar: 'Te recomiendo que visites...', 'Es mejor que lleves...', 'Te sugiero que pruebes...'. Información sobre clima, gastronomía, lugares turísticos, cultura local.",
+                        exercises: [
+                            { question: "'Te sugiero que _____ (llevar) ropa cómoda'", answer: "lleves", options: ["llevas", "lleves", "llevarás"] },
+                            { question: "Para dar consejos usamos:", answer: "Subjuntivo", options: ["Indicativo", "Subjuntivo", "Imperativo"] },
+                            { question: "'Es importante que _____ (conocer) la cultura local'", answer: "conozcas", options: ["conoces", "conozcas", "conocerás"] },
+                            { question: "'Te recomiendo que _____ (probar) la comida típica'", answer: "pruebes", options: ["pruebas", "pruebes", "probarás"] },
+                            { question: "¿Cómo aconsejas sobre el clima?", answer: "Es mejor que consultes el tiempo", options: ["Hará calor", "Es mejor que consultes el tiempo", "Siempre llueve"] },
+                            { question: "'Deberías _____ (visitar) Machu Picchu'", answer: "visitar", options: ["visites", "visitar", "visitarás"] }
+                        ]
+                    },
+                    {
+                        title: "Hablar de Experiencias PCTO",
+                        content: "PCTO (Percorsi per le Competenze Trasversali e l'Orientamento). Narrar experiencias de trabajo, prácticas en empresas, proyectos Erasmus+. Valorar aprendizajes, competencias adquiridas, utilidad para el futuro.",
+                        exercises: [
+                            { question: "Para valorar una experiencia positiva dices:", answer: "Ha sido muy útil", options: ["Fue aburrido", "Ha sido muy útil", "Será interesante"] },
+                            { question: "'Durante el PCTO _____ (aprender) mucho'", answer: "aprendí", options: ["aprendo", "aprendí", "aprenderé"] },
+                            { question: "Para hablar de competencias adquiridas:", answer: "He desarrollado habilidades", options: ["Desarrollaré competencias", "He desarrollado habilidades", "Desarrollo talentos"] },
+                            { question: "'Esta experiencia me _____ (servir) para el futuro'", answer: "servirá", options: ["sirve", "servirá", "sirvió"] },
+                            { question: "¿Cómo describes una experiencia negativa?", answer: "No ha cumplido mis expectativas", options: ["Ha sido perfecto", "No ha cumplido mis expectativas", "Me ha encantado"] }
+                        ]
+                    },
+                    {
+                        title: "Expresar Sentimientos con Condicional",
+                        content: "Hipótesis emocionales: 'Me sentiría feliz si...', 'Estaría triste si...', 'Me alegraría que...'. Expresar deseos: 'Me gustaría que...', 'Preferiría que...'. Estados emocionales condicionales.",
+                        exercises: [
+                            { question: "'Me alegraría que _____ (venir)'", answer: "vinieras", options: ["vienes", "vinieras", "vendrás"] },
+                            { question: "'_____ (sentirse) mejor si durmiera más'", answer: "Me sentiría", options: ["Me siento", "Me sentiría", "Me sentí"] },
+                            { question: "'Estaría contenta si _____ (aprobar) el examen'", answer: "aprobara", options: ["apruebo", "aprobara", "aprobaré"] },
+                            { question: "Para expresar un deseo usas:", answer: "Me gustaría que + subjuntivo", options: ["Me gusta que + indicativo", "Me gustaría que + subjuntivo", "Me gustó que + indefinido"] },
+                            { question: "'_____ que fueras más puntual'", answer: "Preferiría", options: ["Prefiero", "Preferiría", "Preferí"] }
+                        ]
+                    },
+                    {
+                        title: "Debatir Temas de Actualidad",
+                        content: "Expresar opiniones sobre problemas contemporáneos: desigualdad de género, medio ambiente, tecnología, educación. Argumentar y contraargumentar. Usar conectores apropiados para el debate.",
+                        exercises: [
+                            { question: "Para dar una opinión personal usas:", answer: "Creo que + indicativo", options: ["Es cierto que", "Creo que + indicativo", "Ojalá que"] },
+                            { question: "Para contraargumentar usas:", answer: "Sin embargo", options: ["Además", "Sin embargo", "Por tanto"] },
+                            { question: "'_____ mi opinión, hay que actuar'", answer: "En", options: ["De", "En", "Por"] },
+                            { question: "Para expresar acuerdo:", answer: "Estoy de acuerdo contigo", options: ["No me parece bien", "Estoy de acuerdo contigo", "Me opongo"] },
+                            { question: "Para presentar un argumento:", answer: "En primer lugar", options: ["Para terminar", "En primer lugar", "Sin embargo"] }
+                        ]
+                    },
+                    {
+                        title: "Escribir Textos Argumentativos",
+                        content: "Estructura: introducción (tesis), desarrollo (argumentos + ejemplos), conclusión (síntesis). Conectores: en primer lugar, además, sin embargo, por tanto, por último. Tipos: ensayo, artículo de opinión, carta al director.",
+                        exercises: [
+                            { question: "Un texto argumentativo debe tener:", answer: "Tesis clara", options: ["Solo ejemplos", "Tesis clara", "Solo opiniones"] },
+                            { question: "¿Qué conector usas para añadir información?", answer: "Además", options: ["Además", "Pero", "Por tanto"] },
+                            { question: "¿Cómo introduces tu opinión?", answer: "En mi opinión", options: ["Es obvio que", "En mi opinión", "Sin duda"] },
+                            { question: "Para concluir un texto usas:", answer: "En conclusión", options: ["En primer lugar", "En conclusión", "Por ejemplo"] },
+                            { question: "¿Qué es esencial en un argumento?", answer: "Ejemplos que lo apoyen", options: ["Ser muy largo", "Ejemplos que lo apoyen", "Repetir la idea"] },
+                            { question: "Para contrastar ideas usas:", answer: "No obstante", options: ["También", "No obstante", "Igualmente"] }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Exam questions
+        const examQuestions = [
+            { question: "¿Quién escribió las 'Coplas por la muerte de su padre'?", answer: "Jorge Manrique", options: ["Juan Ruiz", "Jorge Manrique", "Gonzalo de Berceo"], section: "letteratura" },
+            { question: "Completa: 'Si yo _____ (ser) rico, viajaría por el mundo'", answer: "fuera", options: ["soy", "fuera", "seré"], section: "grammatica" },
+            { question: "¿Cuántas Comunidades Autónomas tiene España?", answer: "17", options: ["15", "17", "19"], section: "civilta" },
+            { question: "La Celestina es obra de:", answer: "Fernando de Rojas", options: ["Juan Ruiz", "Fernando de Rojas", "Alfonso X"], section: "letteratura" },
+            { question: "'Te aconsejo que _____ (estudiar) más'", answer: "estudies", options: ["estudias", "estudies", "estudiarás"], section: "conversacion" },
+            { question: "El imperativo negativo de 'venir' (tú) es:", answer: "no vengas", options: ["no vienes", "no vengas", "no ven"], section: "grammatica" },
+            { question: "Frida Kahlo era:", answer: "Pintora mexicana", options: ["Escritora española", "Pintora mexicana", "Política argentina"], section: "civilta" },
+            { question: "El mester de clerecía se caracteriza por:", answer: "Cuaderna vía", options: ["Romance", "Cuaderna vía", "Silva"], section: "letteratura" },
+            { question: "'Cuando _____ (llegar) a casa, te llamo' (futuro)", answer: "llegue", options: ["llego", "llegue", "llegué"], section: "grammatica" },
+            { question: "Para hacer una tortilla necesitas:", answer: "huevos", options: ["leche", "huevos", "harina"], section: "lessico" }
+        ];
+
+        // Audio function
+        function playAudio(text) {
+            try {
+                if ('speechSynthesis' in window && text) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'es-ES';
+                    utterance.rate = 0.8;
+                    utterance.volume = 0.8;
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (error) {
+                console.log('Audio non disponibile:', error);
+            }
+        }
+
+        // Update UI functions
+        function updateStats() {
+            // Safe element updates with null checks
+            const level = document.getElementById('level');
+            const points = document.getElementById('points');
+            const streak = document.getElementById('streak');
+            const displayLevel = document.getElementById('display-level');
+            const displayPoints = document.getElementById('display-points');
+            const maxStreak = document.getElementById('max-streak');
+            const accuracy = document.getElementById('accuracy');
+            const exercisesDone = document.getElementById('exercises-done');
+            const correctAnswers = document.getElementById('correct-answers');
+            const errorsMade = document.getElementById('errors-made');
+            const studyTime = document.getElementById('study-time');
+            const averageProgress = document.getElementById('average-progress');
+            const errorCount = document.getElementById('error-count');
+            
+            if (level) level.textContent = playerStats.level;
+            if (points) points.textContent = playerStats.totalPoints;
+            if (streak) streak.textContent = playerStats.streak;
+            if (displayLevel) displayLevel.textContent = playerStats.level;
+            if (displayPoints) displayPoints.textContent = playerStats.totalPoints;
+            if (maxStreak) maxStreak.textContent = playerStats.maxStreak;
+            
+            const accuracyPercent = playerStats.exercisesDone > 0 ? Math.round((playerStats.correctAnswers / playerStats.exercisesDone) * 100) : 100;
+            if (accuracy) accuracy.textContent = accuracyPercent + '%';
+            
+            if (exercisesDone) exercisesDone.textContent = playerStats.exercisesDone;
+            if (correctAnswers) correctAnswers.textContent = playerStats.correctAnswers;
+            if (errorsMade) errorsMade.textContent = userErrors.length;
+            
+            const studyTimeMinutes = Math.round((Date.now() - startTime) / 60000);
+            if (studyTime) studyTime.textContent = studyTimeMinutes + ' min';
+            
+            const averageProgressPercent = Math.round(Object.values(studyProgress).reduce((a, b) => a + b, 0) / 5);
+            if (averageProgress) averageProgress.textContent = averageProgressPercent + '%';
+            
+            // Update progress bars
+            Object.keys(studyProgress).forEach(section => {
+                const progress = studyProgress[section];
+                const progressElement = document.getElementById(`progress-${section}`);
+                const barElement = document.getElementById(`bar-${section}`);
+                const badgeElement = document.getElementById(`badge-${section}`);
+                
+                if (progressElement) progressElement.textContent = progress + '%';
+                if (barElement) barElement.style.width = progress + '%';
+                if (badgeElement) badgeElement.textContent = progress + '%';
+            });
+            
+            // Update error count
+            if (errorCount) {
+                errorCount.textContent = userErrors.length > 0 ? `(${userErrors.length})` : '';
+            }
+        }
+
+        // Handle answer click
+        function handleAnswer(selectedAnswer, correctAnswer, section, element) {
+            if (!element) return; // Safety check
+            
+            const isCorrect = selectedAnswer === correctAnswer;
+            
+            playerStats.exercisesDone++;
+            
+            if (isCorrect) {
+                playerStats.totalPoints += 10;
+                playerStats.correctAnswers++;
+                playerStats.streak++;
+                playerStats.maxStreak = Math.max(playerStats.maxStreak, playerStats.streak);
+                playerStats.level = Math.floor(playerStats.totalPoints / 100) + 1;
+                
+                studyProgress[section] = Math.min(studyProgress[section] + 5, 100);
+                
+                element.classList.add('correct');
+                element.innerHTML += ' ✓';
+                
+                // Show success feedback
+                setTimeout(() => {
+                    const feedback = document.createElement('div');
+                    feedback.className = 'feedback success';
+                    feedback.textContent = '¡Muy bien Sofia! +10 puntos 🎉';
+                    if (element.parentNode) {
+                        element.parentNode.appendChild(feedback);
+                        setTimeout(() => {
+                            if (feedback.parentNode) {
+                                feedback.remove();
+                            }
+                        }, 3000);
+                    }
+                }, 100);
+                
+            } else {
+                playerStats.streak = 0;
+                
+                element.classList.add('incorrect');
+                element.innerHTML += ' ✗';
+                
+                // Add to errors
+                userErrors.push({
+                    question: element.getAttribute('data-question') || 'Pregunta desconocida',
+                    yourAnswer: selectedAnswer,
+                    correctAnswer: correctAnswer,
+                    section: section,
+                    date: new Date().toLocaleDateString(),
+                    time: new Date().toLocaleTimeString()
+                });
+                
+                // Show error feedback
+                setTimeout(() => {
+                    const feedback = document.createElement('div');
+                    feedback.className = 'feedback error';
+                    feedback.textContent = `¡Inténtalo de nuevo! La respuesta correcta es: ${correctAnswer} 💪`;
+                    if (element.parentNode) {
+                        element.parentNode.appendChild(feedback);
+                        setTimeout(() => {
+                            if (feedback.parentNode) {
+                                feedback.remove();
+                            }
+                        }, 4000);
+                    }
+                }, 100);
+                
+                // Show correct answer
+                if (element.parentNode) {
+                    const options = element.parentNode.querySelectorAll('.option-btn');
+                    options.forEach(opt => {
+                        if (opt.textContent.trim() === correctAnswer) {
+                            opt.classList.add('correct');
+                            opt.innerHTML += ' ✓';
+                        }
+                    });
+                }
+            }
+            
+            // Disable all options
+            if (element.parentNode) {
+                const options = element.parentNode.querySelectorAll('.option-btn');
+                options.forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+            }
+            
+            updateStats();
+        }
+
+        // Show sections
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Find and activate the clicked button
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                if ((sectionName === 'dashboard' && btn.textContent.includes('Dashboard')) ||
+                    (sectionName === 'errors' && btn.textContent.includes('Errori'))) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            currentSection = sectionName;
+            
+            if (sectionName === 'errors') {
+                updateErrorsSection();
+            }
+        }
+
+        // Show study section
+        function showStudySection(sectionKey) {
+            const section = programContent[sectionKey];
+            const studySection = document.getElementById('study-section');
+            
+            let html = `
+                <div class="study-header">
+                    <div>
+                        <h1 style="font-size: 2rem; font-weight: bold; margin-bottom: 5px;">${section.title}</h1>
+                        <p style="color: #e879f9; font-size: 0.9rem;">¡Responde correctamente para ganar puntos!</p>
+                    </div>
+                    <button style="background: white; color: #8b5cf6; padding: 10px 20px; border-radius: 8px; border: none; font-weight: medium; cursor: pointer;" onclick="showSection('dashboard')">← Volver</button>
+                </div>
+            `;
+            
+            section.topics.forEach((topic, topicIndex) => {
+                    html += `
+                    <div class="topic-card">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                            <h2 style="font-size: 1.5rem; font-weight: bold; color: #374151;">${topic.title}</h2>
+                            <button class="audio-btn" onclick="playAudio(\`${topic.content.replace(/`/g, '\\`')}\`)">
+                                🔊 Escucha
+                            </button>
+                        </div>
+                        
+                        <div class="topic-content">${topic.content}</div>
+                        
+                        <div class="exercises-section">
+                            <h3 style="font-weight: bold; font-size: 1.2rem; color: #7c3aed; margin-bottom: 20px;">
+                                🎮 ¡Responde y Gana Puntos!
+                            </h3>
+                            
+                            ${topic.exercises.map((exercise, exerciseIndex) => `
+                                <div class="exercise-card">
+                                    <div class="question">${exercise.question}</div>
+                                    <div class="options-grid">
+                                        ${exercise.options.map(option => `
+                                            <button class="option-btn" 
+                                                    data-question="${exercise.question}"
+                                                    onclick="handleAnswer('${option}', '${exercise.answer}', '${sectionKey}', this)">
+                                                ${option}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            studySection.innerHTML = html;
+            
+            // Hide all sections and show study section
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            studySection.classList.remove('hidden');
+        }
+
+        // Update errors section
+        function updateErrorsSection() {
+            const errorsContent = document.getElementById('errors-content');
+            
+            if (userErrors.length === 0) {
+                errorsContent.innerHTML = `
+                    <div class="no-errors">
+                        <h2 style="font-size: 1.5rem; font-weight: bold; color: #065f46; margin-bottom: 10px;">¡Fantástico Sofia! 🎉</h2>
+                        <p style="color: #047857;">Non hai ancora commesso errori. Continua così!</p>
+                    </div>
+                `;
+            } else {
+                let html = `
+                    <div class="errors-list">
+                        <h2 style="font-size: 1.3rem; font-weight: bold; color: #92400e; margin-bottom: 20px;">
+                            ⚠️ I Tuoi Errori (${userErrors.length})
+                        </h2>
+                        <div style="margin-bottom: 20px;">
+                `;
+                
+                userErrors.forEach((error, index) => {
+                    html += `
+                        <div class="error-item">
+                            <p style="font-weight: medium; color: #374151; margin-bottom: 10px;">${error.question}</p>
+                            <div style="font-size: 0.9rem;">
+                                <p style="color: #dc2626; margin-bottom: 5px;">❌ Tu respuesta: <span style="font-weight: medium;">${error.yourAnswer}</span></p>
+                                <p style="color: #16a34a; margin-bottom: 5px;">✅ Respuesta correcta: <span style="font-weight: medium;">${error.correctAnswer}</span></p>
+                                <p style="color: #6b7280; margin-top: 10px;">📚 Sección: ${error.section} | 📅 ${error.date} ${error.time}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                        <button style="background: #f59e0b; color: white; padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer;" onclick="clearErrors()">
+                            Cancella Cronologia Errori
+                        </button>
+                    </div>
+                `;
+                
+                errorsContent.innerHTML = html;
+            }
+        }
+
+        // Clear errors
+        function clearErrors() {
+            userErrors = [];
+            updateErrorsSection();
+            updateStats();
+        }
+
+        // Start exam
+        function startExam() {
+            examMode = true;
+            examTime = 2700; // 45 minutes
+            currentExamQuestion = 0;
+            examScore = 0;
+            
+            // Hide all sections and show exam
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById('exam').classList.remove('hidden');
+            
+            showExamQuestion();
+            startExamTimer();
+        }
+
+        // Show exam question
+        function showExamQuestion() {
+            const question = examQuestions[currentExamQuestion];
+            document.getElementById('current-question').textContent = question.question;
+            document.getElementById('question-number').textContent = currentExamQuestion + 1;
+            document.getElementById('exam-score').textContent = examScore;
+            
+            const optionsContainer = document.getElementById('exam-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'exam-option';
+                button.innerHTML = `<span style="font-weight: medium; color: #6b7280; margin-right: 15px;">${String.fromCharCode(65 + index)})</span>${option}`;
+                button.onclick = () => answerExamQuestion(option);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Answer exam question
+        function answerExamQuestion(selectedAnswer) {
+            const question = examQuestions[currentExamQuestion];
+            
+            if (selectedAnswer === question.answer) {
+                examScore++;
+            }
+            
+            currentExamQuestion++;
+            
+            if (currentExamQuestion < examQuestions.length) {
+                showExamQuestion();
+            } else {
+                endExam();
+            }
+        }
+
+        // Start exam timer
+        function startExamTimer() {
+            const timer = setInterval(() => {
+                if (examTime > 0 && examMode) {
+                    examTime--;
+                    const minutes = Math.floor(examTime / 60);
+                    const seconds = examTime % 60;
+                    document.getElementById('exam-timer').textContent = 
+                        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                } else {
+                    clearInterval(timer);
+                    if (examMode) endExam();
+                }
+            }, 1000);
+        }
+
+        // End exam
+        function endExam() {
+            examMode = false;
+            const percentage = Math.round((examScore / examQuestions.length) * 100);
+            let message = `¡Examen completado!\\n\\nPuntuación: ${examScore}/${examQuestions.length} (${percentage}%)\\n\\n`;
+            
+            if (percentage >= 60) {
+                message += "¡Felicidades! Has superado el examen. 🎉";
+                playerStats.totalPoints += 50; // Bonus for passing exam
+            } else {
+                message += "Necesitas repasar más. ¡Ánimo! 💪";
+            }
+            
+            alert(message);
+            updateStats();
+            showSection('dashboard');
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait a moment for all elements to be ready
+            setTimeout(() => {
+                try {
+                    updateStats();
+                    showSection('dashboard');
+                    console.log('App inizializzata correttamente');
+                } catch (error) {
+                    console.error('Errore durante l\'inizializzazione:', error);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
